@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name – Software Engineer & Computer Scientist</title>
+  <style>
+    :root {
+      --bg: #050814;
+      --bg-alt: #0b1021;
+      --card: #111729;
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --text: #f9fafb;
+      --muted: #9ca3c7;
+      --border: #1f293b;
+      --radius-lg: 18px;
+      --radius-xl: 26px;
+      --radius-pill: 999px;
+      --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.45);
+      --transition-fast: 0.22s ease-in-out;
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+        "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #111827 0, #020617 55%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navbar */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(
+        180deg,
+        rgba(2, 6, 23, 0.94),
+        rgba(2, 6, 23, 0.8),
+        transparent
+      );
+      border-bottom: 1px solid rgba(30, 64, 175, 0.6);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      border-radius: 26%;
+      background: radial-gradient(circle at 20% 0, #ffffff 0, #3b82f6 40%, #020617 100%);
+      border: 1px solid rgba(96, 165, 250, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #020617;
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.8);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .brand-text span:first-child {
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.2rem;
+      transition: color var(--transition-fast);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6, #22c55e);
+      transition: width var(--transition-fast);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .status-pill {
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(52, 211, 153, 0.7);
+      background: radial-gradient(circle at 0 0, #064e3b 0, #020617 60%);
+      color: #bbf7d0;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-outline {
+      padding: 0.4rem 0.9rem;
+      border-radius: var(--radius-pill);
+      font-size: 0.8rem;
+      border: 1px solid rgba(129, 140, 248, 0.9);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text);
+      cursor: pointer;
+      transition: var(--transition-fast);
+    }
+
+    .btn-outline:hover {
+      background: rgba(59, 130, 246, 0.18);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.9);
+    }
+
+    /* Hero */
+
+    .hero {
+      padding: 3.5rem 0 2.8rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.3fr);
+      gap: 2.6rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      padding: 0.32rem 0.7rem;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(96, 165, 250, 0.9);
+      background: radial-gradient(circle at 0 0, #1d2a4a 0, #020617 60%);
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .eyebrow-badge {
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.22);
+      font-size: 0.72rem;
+      color: #dbeafe;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 3vw + 1rem, 3.2rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-title span {
+      background: linear-gradient(120deg, #ffffff, #bfdbfe);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      max-width: 36rem;
+      font-size: 0.98rem;
+      margin-bottom: 1.7rem;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 1.6rem;
+      font-size: 0.86rem;
+    }
+
+    .meta-item span {
+      display: block;
+    }
+
+    .meta-label {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #64748b;
+    }
+
+    .meta-value {
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .btn-primary {
+      border-radius: var(--radius-pill);
+      padding: 0.7rem 1.4rem;
+      border: none;
+      background: linear-gradient(130deg, #3b82f6, #8b5cf6);
+      color: #ffffff;
+      font-weight: 500;
+      font-size: 0.94rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.01);
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.95);
+    }
+
+    .btn-ghost {
+      border-radius: var(--radius-pill);
+      padding: 0.7rem 1.2rem;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      border-color: #e5e7eb;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .hero-tags span {
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(148, 163, 184, 0.6);
+      background: rgba(15, 23, 42, 0.9);
+    }
+
+    /* Right: Dev Card */
+
+    .dev-card {
+      position: relative;
+      border-radius: var(--radius-xl);
+      background: radial-gradient(circle at top, #0f172a 0, #020617 60%);
+      border: 1px solid rgba(30, 64, 175, 0.9);
+      padding: 1.1rem;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    .glow {
+      position: absolute;
+      inset: -40%;
+      background:
+        radial-gradient(circle at 15% 0, rgba(129, 140, 248, 0.9) 0, transparent 52%),
+        radial-gradient(circle at 85% 0, rgba(45, 212, 191, 0.9) 0, transparent 58%);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .dev-header {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 26px;
+      border: 2px solid rgba(191, 219, 254, 0.95);
+      background: radial-gradient(circle at 20% 0, #ffffff 0, #bfdbfe 40%, #020617 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.1rem;
+      font-weight: 600;
+      color: #020617;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.44);
+    }
+
+    .dev-info h2 {
+      font-size: 1.2rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .dev-info p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .dev-badge {
+      margin-top: 0.3rem;
+      display: inline-flex;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(52, 211, 153, 0.7);
+      background: rgba(5, 46, 22, 0.9);
+      font-size: 0.74rem;
+      color: #bbf7d0;
+    }
+
+    .dev-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .stat-card {
+      border-radius: 16px;
+      border: 1px solid rgba(55, 65, 194, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 0.55rem 0.65rem;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .stat-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .stat-note {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .dev-tech {
+      border-radius: 18px;
+      border: 1px solid rgba(59, 130, 246, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      padding: 0.7rem 0.8rem;
+      margin-bottom: 0.8rem;
+      font-size: 0.78rem;
+    }
+
+    .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #64748b;
+      margin-bottom: 0.35rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.38rem;
+    }
+
+    .chip {
+      font-size: 0.74rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      background: rgba(15, 23, 42, 0.96);
+      white-space: nowrap;
+    }
+
+    .dev-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(31, 41, 79, 0.9);
+      padding-top: 0.7rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .mini-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .mini-links a {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      background: rgba(15, 23, 42, 0.98);
+      transition: var(--transition-fast);
+    }
+
+    .mini-links a:hover {
+      border-color: #e5e7eb;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.95);
+    }
+
+    /* Sections */
+
+    section {
+      padding: 2.8rem 0;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      margin-bottom: 1.9rem;
+    }
+
+    .section-title-group h2 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title-group p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      max-width: 32rem;
+    }
+
+    .section-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #64748b;
+    }
+
+    /* About + Skills */
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1.3fr);
+      gap: 2rem;
+    }
+
+    .card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      padding: 1.4rem;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.85);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.7rem;
+    }
+
+    .pill {
+      padding: 0.16rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      font-size: 0.76rem;
+      color: #e5e7eb;
+    }
+
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+    }
+
+    .skill-item {
+      border-radius: 14px;
+      border: 1px solid rgba(55, 65, 194, 0.9);
+      background: rgba(15, 23, 42, 0.97);
+      padding: 0.7rem 0.75rem;
+      font-size: 0.83rem;
+    }
+
+    .skill-name {
+      font-weight: 500;
+      margin-bottom: 0.2rem;
+      color: #e5e7eb;
+    }
+
+    .skill-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    .skill-bar {
+      margin-top: 0.35rem;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 1);
+      overflow: hidden;
+    }
+
+    .skill-bar-inner {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #3b82f6, #22c55e);
+      width: var(--w, 70%);
+    }
+
+    /* Projects */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .project-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(31, 41, 79, 0.9);
+      background: linear-gradient(145deg, #020617, #020617, #0b1120);
+      padding: 1rem;
+      font-size: 0.86rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-pill {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #64748b;
+      margin-bottom: 0.3rem;
+    }
+
+    .project-title {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .project-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .project-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.74rem;
+    }
+
+    .project-stack span {
+      padding: 0.16rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(15, 23, 42, 0.98);
+    }
+
+    .project-links {
+      display: inline-flex;
+      gap: 0.45rem;
+      font-size: 0.78rem;
+      margin-top: 0.6rem;
+    }
+
+    .project-links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      border: 1px solid rgba(96, 165, 250, 0.9);
+      background: rgba(15, 23, 42, 0.98);
+      transition: var(--transition-fast);
+    }
+
+    .project-links a:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.95);
+    }
+
+    /* Timeline (Experience/Education) */
+
+    .timeline {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      padding: 1.4rem 1.6rem;
+    }
+
+    .timeline-item {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.6fr);
+      gap: 1rem;
+      padding: 0.8rem 0;
+      border-left: 1px solid rgba(55, 65, 194, 0.9);
+      padding-left: 1.3rem;
+      position: relative;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 1.2rem;
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #ffffff 0, #3b82f6 40%, #020617 100%);
+      border: 1px solid rgba(191, 219, 254, 0.95);
+      box-shadow: 0 0 0 6px rgba(37, 99, 235, 0.42);
+    }
+
+    .timeline-role {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #e5e7eb;
+    }
+
+    .timeline-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .timeline-time {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 0.15rem;
+    }
+
+    .timeline-desc {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Contact */
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.3fr);
+      gap: 2rem;
+    }
+
+    .quote-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      background: var(--bg-alt);
+      padding: 1.4rem;
+      font-size: 0.9rem;
+    }
+
+    .quote {
+      font-style: italic;
+      color: #e5e7eb;
+      margin-bottom: 0.8rem;
+    }
+
+    .quote-author {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(37, 99, 235, 0.9);
+      background: radial-gradient(circle at top, #0f172a 0, #020617 68%);
+      padding: 1.4rem;
+      box-shadow: var(--shadow-soft);
+      font-size: 0.9rem;
+    }
+
+    .contact-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      margin: 0.8rem 0 1rem;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.13em;
+      color: #64748b;
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .contact-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer {
+      text-align: center;
+      padding: 1.4rem 0 2rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .two-col,
+      .projects-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .dev-card {
+        max-width: 430px;
+        margin: 0 auto;
+      }
+
+      .navbar-inner {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 2.5rem;
+      }
+
+      section {
+        padding: 2.3rem 0;
+      }
+
+      .projects-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .timeline-item {
+        grid-template-columns: minmax(0, 1fr);
+        padding-left: 1.1rem;
+      }
+
+      .navbar-inner {
+        padding-inline: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="navbar-inner container">
+        <div class="brand">
+          <div class="brand-logo">YN</div>
+          <div class="brand-text">
+            <span>Software Engineer</span>
+            <span>Portfolio</span>
+          </div>
+        </div>
+        <nav class="nav-links">
+          <a href="#about">About</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#experience">Experience</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-cta">
+          <div class="status-pill">
+            <span class="dot"></span>
+            Open to opportunities
+          </div>
+          <button class="btn-outline" onclick="scrollToSection('contact')">
+            Hire me
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="hero" id="top">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-badge">Software Engineer · Coder · Computer Scientist</span>
+              <span>Building reliable, scalable systems & delightful developer experiences.</span>
+            </div>
+            <h1 class="hero-title">
+              Hi, I'm <span>Your Name</span> — I turn complex problems into clean,
+              production-ready code.
+            </h1>
+            <p class="hero-subtitle">
+              Software engineer with a strong computer science foundation, focused on backend systems,
+              APIs, and developer tooling. I care about readable code, good architecture,
+              and shipping real value to users.
+            </p>
+
+            <div class="hero-meta">
+              <div class="meta-item">
+                <span class="meta-label">Primary stack</span>
+                <span class="meta-value">TypeScript · Node.js · React · PostgreSQL</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Interests</span>
+                <span class="meta-value">Distributed systems · DevTools · AI</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">Based in</span>
+                <span class="meta-value">Your City · Remote friendly</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn-primary" onclick="scrollToSection('projects')">
+                View featured projects →
+              </button>
+              <button class="btn-ghost" onclick="downloadResume()">
+                Download CV / Résumé
+              </button>
+            </div>
+
+            <div class="hero-tags">
+              <span>Clean code & testing</span>
+              <span>System design</span>
+              <span>Open source</span>
+            </div>
+          </div>
+
+          <!-- Dev Card -->
+          <aside class="dev-card" aria-label="Developer snapshot">
+            <div class="glow"></div>
+            <div class="dev-header">
+              <div class="avatar">Y</div>
+              <div class="dev-info">
+                <h2>Your Name</h2>
+                <p>Software Engineer · Computer Scientist</p>
+                <span class="dev-badge">Writing code since 20XX</span>
+              </div>
+            </div>
+
+            <div class="dev-stats">
+              <div class="stat-card">
+                <div class="stat-label">Experience</div>
+                <div class="stat-value">4+ yrs</div>
+                <div class="stat-note">Professional</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Projects</div>
+                <div class="stat-value">20+</div>
+                <div class="stat-note">Shipped</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-label">Open Source</div>
+                <div class="stat-value">10+</div>
+                <div class="stat-note">Repos maintained</div>
+              </div>
+            </div>
+
+            <div class="dev-tech">
+              <div class="label">Core technologies</div>
+              <div class="chip-row">
+                <span class="chip">TypeScript</span>
+                <span class="chip">Node.js</span>
+                <span class="chip">React</span>
+                <span class="chip">PostgreSQL</span>
+                <span class="chip">Docker</span>
+                <span class="chip">Git & CI/CD</span>
+              </div>
+            </div>
+
+            <div class="dev-tech">
+              <div class="label">Languages</div>
+              <div class="chip-row">
+                <span class="chip">JavaScript / TypeScript</span>
+                <span class="chip">Python</span>
+                <span class="chip">C++</span>
+                <span class="chip">Java (familiar)</span>
+              </div>
+            </div>
+
+            <div class="dev-footer">
+              <span>Looking for backend / full-stack roles.</span>
+              <div class="mini-links">
+                <a href="#" aria-label="GitHub">GH</a>
+                <a href="#" aria-label="LinkedIn">in</a>
+                <a href="mailto:you@example.com" aria-label="Email">✉</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- About & Skills -->
+      <section id="about">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <div class="section-tag">About</div>
+              <h2>Engineer with a strong CS mindset</h2>
+              <p>
+                I combine computer science fundamentals with practical product experience:
+                from algorithms & data structures to shipping stable features on tight deadlines.
+              </p>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <article class="card">
+              <h3>Who I am</h3>
+              <p>
+                I'm a software engineer who enjoys understanding how things work under the hood:
+                from how the OS schedules threads to how a single line of code affects latency
+                and database load in production.
+              </p>
+              <p style="margin-top: 0.8rem;">
+                I love working end-to-end: designing APIs, modelling data, writing tests,
+                and collaborating with designers & product managers. My favorite problems:
+                performance bottlenecks, clean abstractions, and making dev workflows nicer.
+              </p>
+              <div class="pill-row">
+                <span class="pill">Computer science graduate</span>
+                <span class="pill">Backend & APIs</span>
+                <span class="pill">Full-stack capable</span>
+                <span class="pill">Mentors juniors</span>
+              </div>
+            </article>
+
+            <article class="card" id="skills">
+              <h3>Technical skills</h3>
+              <div class="skill-grid">
+                <div class="skill-item">
+                  <div class="skill-name">Backend & APIs</div>
+                  <div class="skill-meta">
+                    <span>Node.js · Express/Nest</span>
+                    <span>Advanced</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-inner" style="--w: 90%;"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-name">Frontend</div>
+                  <div class="skill-meta">
+                    <span>React · SPA</span>
+                    <span>Advanced</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-inner" style="--w: 85%;"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-name">Databases</div>
+                  <div class="skill-meta">
+                    <span>Postgres · MongoDB</span>
+                    <span>Intermediate</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-inner" style="--w: 80%;"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-name">CS fundamentals</div>
+                  <div class="skill-meta">
+                    <span>DSA · OS · Networks</span>
+                    <span>Strong</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-inner" style="--w: 88%;"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-name">DevOps basics</div>
+                  <div class="skill-meta">
+                    <span>Docker · CI/CD</span>
+                    <span>Intermediate</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-inner" style="--w: 75%;"></div>
+                  </div>
+                </div>
+                <div class="skill-item">
+                  <div class="skill-name">Testing & quality</div>
+                  <div class="skill-meta">
+                    <span>Jest · Playwright</span>
+                    <span>Advanced</span>
+                  </div>
+                  <div class="skill-bar">
+                    <div class="skill-bar-inner" style="--w: 85%;"></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <div class="section-tag">Projects</div>
+              <h2>Selected work</h2>
+              <p>
+                A few projects that show how I think about architecture, performance,
+                and developer experience.
+              </p>
+            </div>
+          </div>
+
+          <div class="projects-grid">
+            <!-- Project 1 -->
+            <article class="project-card">
+              <div class="project-pill">Backend · Open Source</div>
+              <div class="project-title">Async Task Queue for Node.js</div>
+              <p class="project-desc">
+                Lightweight Redis-backed task queue with delayed jobs, retries,
+                and metrics. Built for simple background processing in Node apps.
+              </p>
+              <div class="project-stack">
+                <span>TypeScript</span>
+                <span>Node.js</span>
+                <span>Redis</span>
+                <span>Jest</span>
+              </div>
+              <div class="project-links">
+                <a href="#" target="_blank">GitHub ↗</a>
+                <a href="#" target="_blank">Docs ↗</a>
+              </div>
+            </article>
+
+            <!-- Project 2 -->
+            <article class="project-card">
+              <div class="project-pill">Full-stack · Personal</div>
+              <div class="project-title">Developer Journal Platform</div>
+              <p class="project-desc">
+                A minimal blogging platform for developers with markdown support,
+                code highlighting, and keyboard-driven UI.
+              </p>
+              <div class="project-stack">
+                <span>React</span>
+                <span>Node.js</span>
+                <span>PostgreSQL</span>
+                <span>Prisma</span>
+              </div>
+              <div class="project-links">
+                <a href="#" target="_blank">Live demo ↗</a>
+                <a href="#" target="_blank">GitHub ↗</a>
+              </div>
+            </article>
+
+            <!-- Project 3 -->
+            <article class="project-card">
+              <div class="project-pill">Systems · University</div>
+              <div class="project-title">Mini Distributed Key-Value Store</div>
+              <p class="project-desc">
+                A replicated key-value store implementing leader election,
+                log replication, and fault tolerance for learning purposes.
+              </p>
+              <div class="project-stack">
+                <span>Go</span>
+                <span>gRPC</span>
+                <span>Raft (toy)</span>
+              </div>
+              <div class="project-links">
+                <a href="#" target="_blank">Report ↗</a>
+                <a href="#" target="_blank">GitHub ↗</a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience / Education -->
+      <section id="experience">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <div class="section-tag">Experience</div>
+              <h2>Experience & education</h2>
+              <p>
+                I’ve worked across backend, full-stack, and platform teams, and I studied
+                computer science to understand the fundamentals behind the code.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <div class="timeline-item">
+              <div>
+                <div class="timeline-role">Software Engineer</div>
+                <div class="timeline-meta">Company Name · Backend / Full-stack</div>
+                <div class="timeline-time">2022 – Present</div>
+              </div>
+              <div>
+                <p class="timeline-desc">
+                  Building and maintaining backend services and internal tools. Worked on
+                  performance improvements (up to 40% latency reduction), refactoring legacy code,
+                  and adding new product features with a strong focus on tests and monitoring.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div>
+                <div class="timeline-role">Junior Software Engineer</div>
+                <div class="timeline-meta">Company Name · Web Applications</div>
+                <div class="timeline-time">2020 – 2022</div>
+              </div>
+              <div>
+                <p class="timeline-desc">
+                  Implemented frontend and backend features, fixed bugs, and collaborated closely
+                  with design and product. Helped migrate parts of a monolith into services.
+                </p>
+              </div>
+            </div>
+
+            <div class="timeline-item">
+              <div>
+                <div class="timeline-role">BSc in Computer Science</div>
+                <div class="timeline-meta">University Name</div>
+                <div class="timeline-time">2016 – 2020</div>
+              </div>
+              <div>
+                <p class="timeline-desc">
+                  Focus on algorithms, data structures, operating systems, databases, and computer
+                  networks. Final year project on distributed systems / AI / your topic here.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact -->
+      <section id="contact">
+        <div class="container">
+          <div class="section-header">
+            <div class="section-title-group">
+              <div class="section-tag">Contact</div>
+              <h2>Let’s build something</h2>
+              <p>
+                I’m open to software engineering roles, internships, freelance work,
+                and interesting side projects.
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-grid">
+            <div class="quote-card">
+              <h3>What it's like to work with me</h3>
+              <p class="quote">
+                “One of the most reliable engineers on the team. Takes ownership,
+                communicates clearly, and always leaves the codebase in a better
+                state than before.”
+              </p>
+              <p class="quote-author">— Your Manager / Colleague</p>
+
+              <p class="quote" style="margin-top: 1.1rem;">
+                “Has a solid grasp of computer science fundamentals and applies
+                them pragmatically. Not just solving problems, but also thinking
+                about long-term maintainability.”
+              </p>
+              <p class="quote-author">— Another Reference</p>
+            </div>
+
+            <div class="contact-card">
+              <h3>Contact details</h3>
+              <div class="contact-row">
+                <div>
+                  <div class="contact-label">Email</div>
+                  <div class="contact-value">
+                    <a href="mailto:you@example.com">you@example.com</a>
+                  </div>
+                </div>
+                <div>
+                  <div class="contact-label">GitHub</div>
+                  <div class="contact-value">
+                    <a href="#" target="_blank">github.com/yourusername</a>
+                  </div>
+                </div>
+                <div>
+                  <div class="contact-label">LinkedIn</div>
+                  <div class="contact-value">
+                    <a href="#" target="_blank">linkedin.com/in/yourusername</a>
+                  </div>
+                </div>
+              </div>
+
+              <button class="btn-primary" style="width: 100%; justify-content: center;"
+                      onclick="window.location.href='mailto:you@example.com?subject=Software%20Engineering%20Opportunity'">
+                Send me an email
+              </button>
+
+              <p class="contact-note" style="margin-top: 0.7rem;">
+                Include a short description of the role or project, stack, and timeline.
+                I’ll get back to you as soon as I can.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        © <span id="year"></span> Your Name. Built with HTML, CSS, and a bit of JS.
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.offsetTop - 70,
+        behavior: "smooth"
+      });
+    }
+
+    // Placeholder for CV
+    function downloadResume() {
+      // Replace with actual file:
+      // window.location.href = 'your_resume.pdf';
+      alert("Link your resume PDF here (update downloadResume() in the script).");
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
